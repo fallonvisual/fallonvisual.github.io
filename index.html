@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090609">
+<title>FALLON VISUAL — Minecraft Visual Pack</title>
+<style>
+:root{--red:#e5092c;--deep:#760817;--black:#080608;--muted:#b9a8ad}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:radial-gradient(ellipse at 50% 5%,#300811 0,#10070b 38%,#070608 75%);color:#fff;font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background-image:linear-gradient(#ffffff0b 1px,transparent 1px),linear-gradient(90deg,#ffffff0b 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent 80%)}
+header{height:76px;display:flex;align-items:center;justify-content:space-between;max-width:1160px;margin:auto;padding:0 26px;border-bottom:1px solid #ffffff13}
+.brand{font-weight:1000;letter-spacing:4px;color:#fff;text-shadow:2px 2px 0 #790817,4px 4px 0 #4b0710}
+.brand span{color:var(--red)}
+nav{display:flex;gap:28px}
+nav a{color:#d5c5ca;text-decoration:none;font-size:12px;letter-spacing:2px;text-transform:uppercase;transition:color .45s ease,opacity .45s ease}
+nav a:hover{color:#ff2948;opacity:.9}
+.hero{min-height:690px;display:flex;align-items:center;justify-content:center;text-align:center;padding:90px 20px 80px;position:relative}
+.hero:before{content:"";position:absolute;width:500px;height:500px;border-radius:50%;background:#d0002922;filter:blur(90px);top:80px;left:calc(50% - 250px)}
+.hero-inner{position:relative;z-index:1;max-width:900px}
+.eyebrow{font-size:11px;letter-spacing:6px;color:#ff667b;text-transform:uppercase;margin-bottom:26px}
+h1{margin:0 auto 22px;font-size:clamp(58px,11vw,120px);line-height:.9;font-weight:1000;letter-spacing:-5px;text-transform:uppercase;transform:perspective(500px) rotateX(8deg);color:transparent;background:linear-gradient(155deg,#ffffff 0%,#e9f7ff 17%,#9db8c9 30%,#ffffff 43%,#829cac 57%,#e8f4fa 72%,#ffffff 86%,#9db4c3 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:1px 1px 0 #d8e7ef,2px 2px 0 #a7bbc7,3px 3px 0 #718895,4px 4px 0 #435c69,5px 5px 0 #263b46,7px 7px 0 #14232c,10px 12px 0 #090f14,0 18px 28px #000,0 0 28px #e5092c55}
+h1 .blood{position:relative;display:inline-block;color:transparent;background:linear-gradient(155deg,#ffffff 0%,#e9f7ff 17%,#9db8c9 30%,#ffffff 43%,#829cac 57%,#e8f4fa 72%,#ffffff 86%,#9db4c3 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+h1{filter:drop-shadow(0 0 8px #c8eaff35)}
+.subtitle{max-width:610px;margin:28px auto 34px;color:#c7b6bc;line-height:1.7;font-size:15px}
+.actions{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-width:180px;padding:16px 25px;text-decoration:none;font-weight:900;font-size:12px;letter-spacing:2px;text-transform:uppercase;border:1px solid #dff6ff88;border-radius:12px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:transform .48s cubic-bezier(.2,.8,.2,1),box-shadow .48s ease,background .48s ease,filter .48s ease;position:relative;overflow:hidden}
+.btn:before{content:"";position:absolute;inset:1px;border-radius:10px;background:linear-gradient(135deg,#ffffff48 0%,#ffffff0b 34%,transparent 60%,#dff6ff18 100%);pointer-events:none}
+.btn.primary{background:linear-gradient(135deg,#f0183d88,#8c061b66 55%,#e9faff20);color:white;border-color:#ff9aaa;box-shadow:inset 0 1px 1px #ffffffa6,inset 0 -10px 24px #6e061d55,0 8px 28px #e5092c45,0 0 18px #dff6ff22}
+.btn.secondary{color:#f4fbff;background:linear-gradient(135deg,#dff6ff30,#ffffff0a 55%,#9bc7df18);border-color:#dff6ff88;box-shadow:inset 0 1px 1px #ffffffa0,inset 0 -8px 18px #8bb7ce20,0 8px 24px #0008}
+.btn:hover{transform:translateY(-4px) scale(1.045);filter:brightness(1.12);box-shadow:inset 0 1px 1px #ffffffc0,0 13px 30px #e5092c55,0 0 24px #dff6ff44;z-index:3}
+.btn:active{transform:translateY(-1px) scale(1.015)}
+.btn{will-change:transform}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.card,nav a{transition:none}.btn:hover,.btn:active,.card:hover{transform:none}}
+.scroll{margin-top:66px;color:#866e76;font-size:10px;letter-spacing:4px}
+section{max-width:1100px;margin:auto;padding:75px 24px}
+.section-label{color:#ff536d;letter-spacing:5px;font-size:10px;text-transform:uppercase}
+h2{font-size:clamp(30px,5vw,48px);margin:12px 0 35px;letter-spacing:-1px;text-transform:uppercase}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:linear-gradient(145deg,#1b0b11,#0c090c);border:1px solid #ffffff16;padding:26px;min-height:180px;position:relative;overflow:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .5s ease,box-shadow .5s ease}
+.card:hover{transform:translateY(-4px);border-color:#ffffff30;box-shadow:0 14px 32px #0007}\n.card:after{content:"";position:absolute;width:100px;height:100px;border-radius:50%;background:#e5092c22;filter:blur(35px);right:-30px;bottom:-35px}
+.number{font-size:11px;color:#f23a58;letter-spacing:3px}
+.card h3{font-size:17px;letter-spacing:1px;margin:22px 0 10px}
+.card p{color:#a9979e;font-size:13px;line-height:1.65;margin:0}
+.download-panel{border:1px solid #9d1029;background:linear-gradient(110deg,#260811,#10080c 70%);padding:42px;text-align:center;position:relative;overflow:hidden}
+.download-panel:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,#e5092c0d 50%,transparent 70%)}
+.download-panel>*{position:relative}
+.download-panel p{color:#c3b0b6;line-height:1.7;font-size:14px}
+.note{font-size:11px!important;color:#8f7a82!important}
+footer{border-top:1px solid #ffffff15;text-align:center;padding:28px 16px;color:#77666d;font-size:10px;letter-spacing:3px}
+@media(max-width:700px){header{height:auto;padding:20px;align-items:flex-start;gap:16px;flex-direction:column}nav{gap:17px;flex-wrap:wrap}nav a{font-size:10px}.hero{min-height:590px}h1{letter-spacing:-3px}.cards{grid-template-columns:1fr}.download-panel{padding:30px 18px}section{padding:58px 20px}}
+
+/* Youthful glass sparkles */
+.sparkle-layer{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.sparkle{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff;
+  box-shadow:0 0 7px 2px #d9f4ff,0 0 16px 4px #e5092c88;
+  opacity:0;animation:twinkle var(--duration,3.2s) ease-in-out infinite;
+  animation-delay:var(--delay,0s)}
+.sparkle:after{content:"";position:absolute;left:50%;top:50%;width:1px;height:15px;
+  background:linear-gradient(transparent,#eafaff,transparent);transform:translate(-50%,-50%)}
+.sparkle:before{content:"";position:absolute;left:50%;top:50%;width:15px;height:1px;
+  background:linear-gradient(90deg,transparent,#eafaff,transparent);transform:translate(-50%,-50%)}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.45) rotate(0)}45%{opacity:.9;transform:scale(1.15) rotate(45deg)}65%{opacity:.35;transform:scale(.7) rotate(90deg)}}
+.hero-inner{z-index:2}
+.hero{isolation:isolate}
+.hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 18% 34%,#ff31551c 0 2px,transparent 3px),radial-gradient(circle at 82% 26%,#dff7ff22 0 2px,transparent 3px);background-size:140px 130px;z-index:1}
+@media(prefers-reduced-motion:reduce){.sparkle{animation:none;opacity:.35}}
+
+
+/* Glow appears only while hovering/focusing the title */
+h1 {
+  animation: none;
+  filter: none;
+  transition: filter .55s ease, transform .55s ease;
+}
+h1:hover, h1:focus-visible {
+  filter: drop-shadow(0 0 7px #ffffffbb)
+          drop-shadow(0 0 18px #ff1744cc)
+          drop-shadow(0 0 34px #e5092c99);
+  transform: perspective(500px) rotateX(5deg) scale(1.025);
+}
+
+
+/* Reviews */
+.reviews-intro{color:#b9a8ad;line-height:1.7;max-width:620px}
+.reviews-toolbar{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:24px 0}
+.reviews-count,.review-hint{color:#927f87;font-size:12px}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.review-card,.empty-reviews{border:1px solid #ffffff1c;background:linear-gradient(145deg,#1b0b11dd,#0c090cee);padding:22px;min-height:130px}
+.review-card{transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease}
+.review-card:hover{transform:translateY(-4px);border-color:#ff536d88;box-shadow:0 12px 28px #e5092c20}
+.review-card strong{display:block;color:#fff;margin-bottom:10px;letter-spacing:.5px}
+.review-card p{color:#c3b0b6;font-size:13px;line-height:1.65;margin:0;overflow-wrap:anywhere}
+.empty-reviews{grid-column:1/-1;color:#927f87;text-align:center;padding:28px}
+.review-open{cursor:pointer}
+.review-modal{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:20px;background:#050306c9;backdrop-filter:blur(9px);opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s ease}
+.review-modal.is-open{opacity:1;visibility:visible}
+.review-dialog{width:min(100%,520px);position:relative;padding:32px;border:1px solid #ff536d66;border-radius:18px;background:linear-gradient(145deg,#241018,#0c090d);box-shadow:0 25px 80px #000b,0 0 35px #e5092c22;transform:translateY(12px) scale(.985);transition:transform .25s ease}
+.review-modal.is-open .review-dialog{transform:translateY(0) scale(1)}
+.review-dialog h2{font-size:30px;margin:10px 0 22px}
+.review-close{position:absolute;right:16px;top:10px;border:0;background:none;color:#d9cbd0;font-size:30px;cursor:pointer}
+.review-dialog label{display:block;color:#d9cbd0;font-size:12px;margin:16px 0 8px}
+.review-dialog input,.review-dialog textarea{width:100%;border:1px solid #ffffff2b;border-radius:10px;background:#080609;color:white;padding:13px;font:inherit;outline:none;resize:vertical}
+.review-dialog input:focus,.review-dialog textarea:focus{border-color:#ff536d;box-shadow:0 0 0 3px #e5092c20}
+.review-form-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px}
+.review-cancel{border:0;background:none;color:#b9a8ad;cursor:pointer;padding:12px}
+.review-hint{line-height:1.5;margin:14px 0 0}
+@media(max-width:700px){.reviews-grid{grid-template-columns:1fr}.review-dialog{padding:25px 20px}}
+@media(prefers-reduced-motion:reduce){.review-modal,.review-dialog,.review-card,h1{transition:none}}
+
+
+/* Glass 3D section titles + smaller FALLON VISUAL wordmark */
+h1 {
+  font-size: clamp(46px, 8vw, 92px);
+  letter-spacing: -4px;
+}
+section h2 {
+  color: transparent;
+  background: linear-gradient(160deg, #ffffff 0%, #eaf7ff 22%, #9db8c9 42%, #ffffff 58%, #718b9b 78%, #f5fbff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow:
+    1px 1px 0 #d8e7ef,
+    2px 2px 0 #9db1bd,
+    3px 3px 0 #657b88,
+    5px 6px 0 #17232b,
+    0 10px 22px #000b;
+  filter: drop-shadow(0 3px 8px #d7f0ff22);
+  transition: transform .45s ease, filter .45s ease;
+}
+section h2:hover {
+  transform: perspective(500px) rotateX(4deg) translateY(-2px);
+  filter: drop-shadow(0 0 8px #d7f0ff88) drop-shadow(0 0 18px #e5092c55);
+}
+@media (max-width: 600px) {
+  h1 { font-size: clamp(42px, 11vw, 66px); letter-spacing: -2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  section h2 { transition: none; }
+}
+
+
+/* Decorative dark-crimson feather wings behind the hero content */
+.hero:after {
+  content:"";
+  position:absolute;
+  z-index:0;
+  pointer-events:none;
+  width:min(1120px, 100vw);
+  height:min(490px, 72vw);
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-48%);
+  background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201200%20520%22%3E%0A%3Cdefs%3E%0A%20%3ClinearGradient%20id%3D%22w%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220.2%22%20y2%3D%221%22%3E%0A%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23ff526c%22%20stop-opacity%3D%22.95%22%2F%3E%0A%20%20%3Cstop%20offset%3D%22.48%22%20stop-color%3D%22%23a50928%22%20stop-opacity%3D%22.88%22%2F%3E%0A%20%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23260611%22%20stop-opacity%3D%22.2%22%2F%3E%0A%20%3C%2FlinearGradient%3E%0A%3C%2Fdefs%3E%0A%3Cg%20fill%3D%22url%28%23w%29%22%20stroke%3D%22%23ff7186%22%20stroke-opacity%3D%22.25%22%20stroke-width%3D%222%22%3E%0A%20%3Cpath%20d%3D%22M590%20260%20C470%20110%20260%2035%2045%2075%20C175%20125%20285%20185%20390%20270%20C250%20235%20150%20250%2035%20320%20C205%20310%20335%20340%20470%20410%20C395%20350%20360%20320%20300%20300%20C415%20310%20505%20330%20590%20390%20Z%22%2F%3E%0A%20%3Cpath%20d%3D%22M610%20260%20C730%20110%20940%2035%201155%2075%20C1025%20125%20915%20185%20810%20270%20C950%20235%201050%20250%201165%20320%20C995%20310%20865%20340%20730%20410%20C805%20350%20840%20320%20900%20300%20C785%20310%20695%20330%20610%20390%20Z%22%2F%3E%0A%3C%2Fg%3E%0A%3Cg%20fill%3D%22none%22%20stroke%3D%22%23ff9aaa%22%20stroke-opacity%3D%22.35%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%3E%0A%20%3Cpath%20d%3D%22M590%20265%20Q340%2075%2085%2090%20M590%20280%20Q320%20175%2070%20315%20M610%20265%20Q860%2075%201115%2090%20M610%20280%20Q880%20175%201130%20315%22%2F%3E%0A%3C%2Fg%3E%0A%3C%2Fsvg%3E");
+  background-repeat:no-repeat;
+  background-position:center;
+  background-size:contain;
+  opacity:.23;
+  filter:drop-shadow(0 0 22px #a5092840);
+}
+@media(max-width:700px) {
+  .hero:after { width:120vw; height:68vw; opacity:.16; top:48%; }
+}
+
+</style>
+
+
+<style>
+.privacy-section{padding-top:30px;padding-bottom:70px}
+.privacy-panel{max-width:900px;margin:0 auto;padding:clamp(22px,4vw,38px);border:1px solid #ffffff20;border-radius:22px;background:linear-gradient(145deg,#ffffff0b,#6e07151c);box-shadow:0 18px 60px #0006;backdrop-filter:blur(14px)}
+.privacy-panel h2{margin:0 0 8px;font-size:clamp(25px,4vw,38px)}
+.privacy-panel h3{margin:25px 0 8px;color:#f2cbd3;font-size:16px}
+.privacy-panel p{color:#cbbdc1;line-height:1.75;margin:0}
+.privacy-panel .privacy-updated{font-size:13px;color:#a98e96}
+.privacy-panel .privacy-note{margin-top:26px;padding:14px 16px;border-left:2px solid #e5092c;background:#e5092c12;border-radius:0 10px 10px 0;font-size:13px}
+footer a{color:#f0c4ce;text-decoration:none;transition:color .25s ease}
+footer a:hover{color:#fff;text-shadow:0 0 12px #ff456b}
+.footer-separator{color:#8e6972}
+@media(max-width:600px){.privacy-panel{border-radius:16px}.footer-separator{display:none}footer a{display:inline-block;margin-top:8px}}
+</style>
+
+</head>
+<body>
+<header>
+  <div class="brand">FALLON<span>.</span></div>
+  <nav><a href="#about">О моде</a><a href="#features">Возможности</a><a href="#reviews">Отзывы</a><a href="#download">Скачать</a></nav>
+</header>
+<main>
+  <section class="hero">
+    <div class="sparkle-layer" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <div class="eyebrow">Minecraft visual experience</div>
+      <h1>FALLON <span class="blood">VISUAL</span></h1>
+      <div class="actions">
+        <a class="btn primary" href="#download">Скачать мод</a>
+        <a class="btn secondary" href="#features">Узнать больше</a>
+      </div>
+      <div class="scroll">SCROLL TO EXPLORE&nbsp; ↓</div>
+    </div>
+  </section>
+  <section id="about">
+    <div class="section-label">01 / About</div>
+    <h2>Твой мир. Твой стиль.</h2>
+    <p style="max-width:680px;color:#b9a8ad;line-height:1.8">С этим визуалом каждый заход в Minecraft ощущается по-новому: больше уверенности, больше атмосферы и свой неповторимый стиль. Друзья оценят твой образ, а FALLON VISUAL поможет сделать игровой мир именно таким, каким ты хочешь его видеть.</p>
+  </section>
+  <section id="features">
+    <div class="section-label">02 / Features</div>
+    <h2>Что внутри</h2>
+    <div class="cards">
+      <article class="card"><div class="number">01 — LOOK</div><h3>RED & BLACK</h3><p>Тёмная атмосфера с насыщенными красными акцентами и выразительной подачей.</p></article>
+      <article class="card"><div class="number">02 — STYLE</div><h3>UNIQUE IDENTITY</h3><p>Фирменный стиль FALLON VISUAL для оформления проекта и сообщества.</p></article>
+      <article class="card"><div class="number">03 — DISPLAY</div><h3>CLEAN DESIGN</h3><p>Аккуратная адаптация под широкие мониторы, ноутбуки и мобильные устройства.</p></article>
+    </div>
+  </section>
+
+  <section id="reviews">
+    <div class="section-label">03 / Community</div>
+    <h2>Отзывы игроков</h2>
+    <p class="reviews-intro">Нажми «Оставить отзыв», чтобы поделиться впечатлением. Отзывы появятся ниже.</p>
+    <div class="reviews-toolbar">
+      <button class="btn secondary review-open" type="button">Оставить отзыв</button>
+      <span class="reviews-count" id="reviewsCount">Пока нет отзывов</span>
+    </div>
+    <div class="reviews-grid" id="reviewsList" aria-live="polite">
+      <div class="empty-reviews" id="emptyReviews">Здесь пока тихо. Стань первым, кто оставит отзыв!</div>
+    </div>
+  </section>
+
+  <div class="review-modal" id="reviewModal" aria-hidden="true">
+    <div class="review-dialog" role="dialog" aria-modal="true" aria-labelledby="reviewTitle">
+      <button class="review-close" type="button" aria-label="Закрыть">×</button>
+      <div class="section-label">FALLON COMMUNITY</div>
+      <h2 id="reviewTitle">Твой отзыв</h2>
+      <form id="reviewForm">
+        <label for="reviewName">Имя или ник</label>
+        <input id="reviewName" name="name" maxlength="32" placeholder="Например, Player123" required>
+        <label for="reviewText">Текст отзыва</label>
+        <textarea id="reviewText" name="review" rows="4" maxlength="500" placeholder="Расскажи, что тебе понравилось..." required></textarea>
+        <div class="review-form-actions">
+          <button class="btn primary" type="submit">Опубликовать</button>
+          <button class="review-cancel" type="button">Отмена</button>
+        </div>
+        <p class="review-hint">Отзыв сохранится в этом браузере на этом устройстве.</p>
+      </form>
+    </div>
+  </div>
+
+  <section id="download">
+    <div class="download-panel">
+      <div class="section-label">04 / Download</div>
+      <h2>Готов к FALLON?</h2>
+      <p>Кнопка загрузки появится здесь, когда будет готов настоящий файл мода (.jar) или ресурс-пака (.zip).</p>
+      <a class="btn primary" href="mailto:fallonvisual@example.com?subject=FALLON%20VISUAL%20download">Связаться по поводу мода</a>
+      <p class="note">Это демо-сайт. Файл Minecraft-мода пока не приложен.</p>
+    </div>
+  </section>
+
+  <section id="privacy" class="privacy-section">
+    <div class="section-label">05 / Privacy</div>
+    <div class="privacy-panel">
+      <h2>Политика конфиденциальности</h2>
+      <p class="privacy-updated">Последнее обновление: 29 ноября 2026 года</p>
+
+      <h3>1. Какие данные мы получаем</h3>
+      <p>На этом демо-сайте нет регистрации, личного кабинета и встроенной аналитики. Если ты оставляешь отзыв, введённые имя или ник и текст отзыва сохраняются в локальном хранилище браузера на твоём устройстве.</p>
+
+      <h3>2. Где хранятся отзывы</h3>
+      <p>Сейчас отзывы сохраняются только в браузере и не отправляются на сервер сайта. Поэтому они не синхронизируются между разными устройствами и браузерами. Очистка данных сайта в настройках браузера может удалить сохранённые отзывы.</p>
+
+      <h3>3. Для чего используются данные</h3>
+      <p>Имя или ник и текст отзыва используются только для отображения отзыва на этой странице. Не указывай в отзыве пароль, адрес, номер телефона, настоящее полное имя или другие личные сведения.</p>
+
+      <h3>4. Сторонние сервисы и хостинг</h3>
+      <p>Если сайт размещён на сторонней платформе, её провайдер может обрабатывать технические данные, например IP-адрес и сведения о браузере, в соответствии со своими правилами конфиденциальности. Сам сайт не подключает рекламные или аналитические трекеры.</p>
+
+      <h3>5. Изменения политики</h3>
+      <p>Если на сайте появятся регистрация, серверное хранение отзывов, аналитика или другие функции, эта политика будет обновлена до их использования.</p>
+
+      <h3>6. Контакты</h3>
+      <p>По вопросам конфиденциальности можно связаться с создателем проекта через указанные на сайте контактные каналы.</p>
+
+      <p class="privacy-note">Важно: это базовая политика для текущей демо-версии сайта, а не юридическая консультация. Перед публичным запуском проверь и адаптируй её под реальные сервисы, которые будут подключены к сайту.</p>
+    </div>
+  </section>
+</main>
+<footer>FALLON VISUAL · MINECRAFT PROJECT · 2026 <span class="footer-separator">·</span> <a href="#privacy">Политика конфиденциальности</a></footer>
+
+<script>
+(() => {
+  const layer = document.querySelector('.sparkle-layer');
+  if (!layer || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const count = 34;
+  for (let i = 0; i < count; i++) {
+    const dot = document.createElement('i');
+    dot.className = 'sparkle';
+    dot.style.left = (3 + Math.random() * 94) + '%';
+    dot.style.top = (5 + Math.random() * 88) + '%';
+    dot.style.setProperty('--delay', (Math.random() * 5) + 's');
+    dot.style.setProperty('--duration', (2.4 + Math.random() * 2.8) + 's');
+    const size = 2 + Math.random() * 3;
+    dot.style.width = size + 'px';
+    dot.style.height = size + 'px';
+    layer.appendChild(dot);
+  }
+})();
+</script>
+
+
+<script>
+(() => {
+  const modal = document.getElementById('reviewModal');
+  const form = document.getElementById('reviewForm');
+  const list = document.getElementById('reviewsList');
+  const count = document.getElementById('reviewsCount');
+  if (!modal || !form || !list) return;
+
+  const storageKey = 'fallonVisualReviews';
+  let reviews = [];
+  try { reviews = JSON.parse(localStorage.getItem(storageKey) || '[]'); }
+  catch (_) { reviews = []; }
+
+  const render = () => {
+    list.innerHTML = '';
+    if (!reviews.length) {
+      const empty = document.createElement('div');
+      empty.className = 'empty-reviews';
+      empty.textContent = 'Здесь пока тихо. Стань первым, кто оставит отзыв!';
+      list.appendChild(empty);
+      count.textContent = 'Пока нет отзывов';
+      return;
+    }
+    count.textContent = reviews.length + (reviews.length === 1 ? ' отзыв' : reviews.length < 5 ? ' отзыва' : ' отзывов');
+    reviews.slice().reverse().forEach(item => {
+      const card = document.createElement('article');
+      card.className = 'review-card';
+      const author = document.createElement('strong');
+      author.textContent = item.name;
+      const message = document.createElement('p');
+      message.textContent = item.text;
+      card.append(author, message);
+      list.appendChild(card);
+    });
+  };
+
+  const close = () => {
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+  };
+  document.querySelectorAll('.review-open').forEach(button => button.addEventListener('click', () => {
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.getElementById('reviewName').focus();
+  }));
+  modal.querySelector('.review-close').addEventListener('click', close);
+  modal.querySelector('.review-cancel').addEventListener('click', close);
+  modal.addEventListener('click', event => { if (event.target === modal) close(); });
+  document.addEventListener('keydown', event => { if (event.key === 'Escape') close(); });
+
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const name = String(data.get('name') || '').trim();
+    const text = String(data.get('review') || '').trim();
+    if (!name || !text) return;
+    reviews.push({name: name.slice(0, 32), text: text.slice(0, 500)});
+    try { localStorage.setItem(storageKey, JSON.stringify(reviews)); }
+    catch (_) { /* Review is still shown for this page session. */ }
+    render();
+    form.reset();
+    close();
+    document.getElementById('reviews').scrollIntoView({behavior:'smooth'});
+  });
+  render();
+})();
+</script>
+
+</body>
+</html>

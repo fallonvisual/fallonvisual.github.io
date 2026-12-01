@@ -6,10 +6,11 @@
 <meta name="theme-color" content="#090609">
 <title>FALLON VISUAL — Minecraft Visual Pack</title>
 <style>
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap");
 :root{--red:#e5092c;--deep:#760817;--black:#080608;--muted:#b9a8ad}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:24px}
-body{margin:0;background:linear-gradient(#070608aa,#070608cc),url("bg.jpg") center/cover no-repeat fixed #070608;image-rendering:pixelated;color:#fff;font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
+body{margin:0;background:linear-gradient(#070608aa,#070608cc),url("bg.jpg") center/cover no-repeat fixed #070608;image-rendering:pixelated;color:#fff;font-family:"Outfit",Arial,Helvetica,sans-serif;overflow-x:hidden}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background-image:linear-gradient(#ffffff0b 1px,transparent 1px),linear-gradient(90deg,#ffffff0b 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent 80%)}
 header{height:76px;display:flex;align-items:center;justify-content:space-between;max-width:1160px;margin:auto;padding:0 26px;border-bottom:1px solid #ffffff13}
 .brand{font-weight:1000;letter-spacing:4px;color:#fff;text-shadow:2px 2px 0 #790817,4px 4px 0 #4b0710}
@@ -25,7 +26,7 @@ h1{margin:0 auto 22px;font-size:clamp(58px,11vw,120px);line-height:.9;font-weigh
 h1 .blood{position:relative;display:inline-block;color:transparent;background:linear-gradient(155deg,#ffffff 0%,#e9f7ff 17%,#9db8c9 30%,#ffffff 43%,#829cac 57%,#e8f4fa 72%,#ffffff 86%,#9db4c3 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 h1{filter:drop-shadow(0 0 8px #c8eaff35)}
 .subtitle{max-width:610px;margin:28px auto 34px;color:#c7b6bc;line-height:1.7;font-size:15px}
-.actions{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.actions{display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;width:100%}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-width:180px;padding:16px 25px;text-decoration:none;font-weight:900;font-size:12px;letter-spacing:2px;text-transform:uppercase;border:1px solid #dff6ff88;border-radius:12px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:transform .48s cubic-bezier(.2,.8,.2,1),box-shadow .48s ease,background .48s ease,filter .48s ease;position:relative;overflow:hidden}
 .btn:before{content:"";position:absolute;inset:1px;border-radius:10px;background:linear-gradient(135deg,#ffffff48 0%,#ffffff0b 34%,transparent 60%,#dff6ff18 100%);pointer-events:none}
 .btn.primary{background:linear-gradient(135deg,#f0183d88,#8c061b66 55%,#e9faff20);color:white;border-color:#ff9aaa;box-shadow:inset 0 1px 1px #ffffffa6,inset 0 -10px 24px #6e061d55,0 8px 28px #e5092c45,0 0 18px #dff6ff22}
@@ -165,6 +166,101 @@ section h2:hover {
   .hero:after { width:120vw; height:68vw; opacity:.16; top:48%; }
 }
 
+
+/* Soft star-like glows at the bottom of the page */
+.bottom-glows{
+  position:relative;
+  height:150px;
+  margin-top:35px;
+  overflow:hidden;
+  pointer-events:none;
+  background:linear-gradient(180deg,transparent 0%,rgba(19,5,13,.38) 42%,rgba(9,4,8,.92) 100%);
+}
+.bottom-glows .star{
+  position:absolute;
+  width:5px;height:5px;border-radius:50%;
+  background:#fff;
+  opacity:.82;
+  box-shadow:0 0 5px 2px #fff9,0 0 13px 5px #e9caff88,0 0 28px 10px #b78aff44;
+  animation:bottomTwinkle 4.8s ease-in-out infinite;
+}
+.bottom-glows .star:before,
+.bottom-glows .star:after{
+  content:"";position:absolute;left:50%;top:50%;
+  transform:translate(-50%,-50%);
+  background:linear-gradient(transparent,#fff9,transparent);
+}
+.bottom-glows .star:before{width:2px;height:24px}
+.bottom-glows .star:after{width:24px;height:2px;background:linear-gradient(90deg,transparent,#fff9,transparent)}
+.bottom-glows .star:nth-child(1){left:13%;top:35%;animation-delay:-1.2s}
+.bottom-glows .star:nth-child(2){left:34%;top:58%;transform:scale(.72);animation-delay:-3.1s}
+.bottom-glows .star:nth-child(3){left:66%;top:27%;transform:scale(1.1);animation-delay:-2.2s}
+.bottom-glows .star:nth-child(4){left:88%;top:62%;transform:scale(.8);animation-delay:-.5s}
+@keyframes bottomTwinkle{
+  0%,100%{opacity:.35;filter:blur(.2px)}
+  50%{opacity:1;filter:blur(0);box-shadow:0 0 7px 3px #fff,0 0 18px 7px #e9caff99,0 0 34px 12px #b78aff55}
+}
+@media(prefers-reduced-motion:reduce){.bottom-glows .star{animation:none}}
+
+
+.ready-btn{
+  border-color:#ff8da2;
+  background:linear-gradient(135deg,#ff31554a,#ffffff0d 58%,#dff6ff18);
+  box-shadow:inset 0 1px 1px #ffffffaa,0 7px 24px #e5092c30,0 0 18px #ff315522;
+}
+.ready-btn:hover{
+  box-shadow:inset 0 1px 1px #ffffffcc,0 12px 30px #e5092c55,0 0 28px #ff315555;
+}
+
+
+.ready-btn{
+  order:0;
+  display:flex;
+  margin-left:auto;
+  margin-right:auto;
+  flex:0 0 auto;
+  min-width:310px;
+  margin:0 auto 8px;
+  padding:19px 88px;
+  border-color:#ff536d;
+  border-radius:16px;
+  background:linear-gradient(135deg,#4d071bba,#180912d9 55%,#65091f99);
+  box-shadow:inset 0 1px 1px #ffffff88,0 0 18px #ff173b55,0 8px 30px #0009;
+  isolation:isolate;
+}
+.ready-btn:before{z-index:-1}
+.ready-label{position:relative;z-index:2;white-space:nowrap;text-shadow:0 0 10px #ff8294aa}
+.ready-wing{
+  position:absolute;
+  top:50%;
+  width:74px;
+  height:56px;
+  transform:translateY(-50%);
+  fill:#e5092c22;
+  stroke:#ff304f;
+  stroke-width:2.2;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  filter:drop-shadow(0 0 4px #ff173b) drop-shadow(0 0 10px #d9002c99);
+  transition:filter .45s ease,transform .55s cubic-bezier(.2,.8,.2,1);
+  z-index:1;
+  pointer-events:none;
+}
+.ready-wing-left{left:8px;transform:translateY(-50%) scaleX(-1)}
+.ready-wing-right{right:8px}
+.ready-btn:hover{
+  box-shadow:inset 0 1px 1px #ffffffaa,0 0 25px #ff173b88,0 12px 34px #000b;
+  filter:brightness(1.12);
+}
+.ready-btn:hover .ready-wing-left{transform:translateY(-50%) scaleX(-1) scale(1.08)}
+.ready-btn:hover .ready-wing-right{transform:translateY(-50%) scale(1.08)}
+@media(max-width:560px){
+  .ready-btn{min-width:0;width:min(100%,330px);padding:18px 78px}
+  .ready-wing{width:65px;height:50px}
+  .ready-wing-left{left:4px}
+  .ready-wing-right{right:4px}
+}
+
 </style>
 
 
@@ -192,135 +288,12 @@ footer a:hover{color:#fff;text-shadow:0 0 12px #ff456b}
 .spin i{position:absolute;inset:0;background-size:100% 100%;image-rendering:pixelated;backface-visibility:visible;
   transform:translateZ(calc(var(--s) * var(--l) / 128))}
 .spin{animation:itSpin var(--sd) linear var(--sdel) infinite}
-.it .glow{position:absolute;inset:12%;border-radius:50%;background:var(--gc);filter:blur(26px);opacity:.35}
-@keyframes itFloat{0%,100%{transform:translateY(-10px)}50%{transform:translateY(12px)}}
+.it .glow{position:absolute;inset:12%;border-radius:50%;background:var(--gc);filter:blur(22px);opacity:.25}
+@keyframes itFloat{0%,100%{transform:translateY(-4px)}50%{transform:translateY(5px)}}
 @keyframes itSpin{from{transform:rotateX(var(--rx)) rotateZ(var(--rz)) rotateY(0deg)}to{transform:rotateX(var(--rx)) rotateZ(var(--rz)) rotateY(360deg)}}
 @media (max-width:760px){.it{--s:calc(var(--s0) * .62)!important;opacity:.55}}
 @media (prefers-reduced-motion:reduce){.fl,.spin{animation:none}}
 </style>
-
-<style>
-/* Natural 4:3 armor presentation — stationary character, no frame or click */
-.about-section{position:relative}
-.about-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);align-items:center;gap:34px}
-.about-copy h2{margin-bottom:22px}
-.about-copy p{max-width:680px;color:#b9a8ad;line-height:1.8;margin:0}
-.netherite-display{position:relative;width:min(100%,480px);aspect-ratio:4/3;min-height:0;justify-self:end;display:flex;align-items:center;justify-content:center;overflow:visible;background:transparent;border:0;border-radius:0;box-shadow:none;isolation:isolate}
-.armor-aura{position:absolute;z-index:-1;width:58%;height:68%;border-radius:50%;background:radial-gradient(circle,#65081766 0%,#21050d38 48%,transparent 72%);filter:blur(48px);animation:enchantAura 4.8s ease-in-out infinite}
-.netherite-armor{display:block;width:100%;height:100%;object-fit:contain;object-position:center center;filter:drop-shadow(12px 14px 13px #0009) drop-shadow(0 0 13px #65081788);transform:none;animation:enchantGlow 4.8s ease-in-out infinite}
-@keyframes enchantGlow{0%,100%{filter:drop-shadow(12px 14px 13px #0009) drop-shadow(0 0 9px #39040d88) saturate(1.02) brightness(.96)}35%{filter:drop-shadow(12px 14px 13px #0009) drop-shadow(0 0 22px #9b1028bb) saturate(1.22) brightness(1.08)}68%{filter:drop-shadow(12px 14px 13px #0009) drop-shadow(0 0 15px #17030a) saturate(1.12) brightness(1.02)}}
-@keyframes enchantAura{0%,100%{opacity:.48;transform:scale(.92);background:radial-gradient(circle,#39040d66 0%,#12040b22 52%,transparent 72%)}45%{opacity:1;transform:scale(1.12);background:radial-gradient(circle,#8d1029aa 0%,#35061155 52%,transparent 72%)}}
-@media(max-width:760px){.about-layout{grid-template-columns:1fr;gap:16px}.netherite-display{width:min(100%,440px);aspect-ratio:4/3;justify-self:center}.about-copy h2{font-size:clamp(30px,8vw,44px)}}
-@media(prefers-reduced-motion:reduce){.netherite-armor,.armor-aura{animation:none}}
-</style>
-
-
-
-
-
-<style>
-/* Armor closer, without any visible card/frame */
-.netherite-display{
-  border:0!important;
-  outline:0!important;
-  background:transparent!important;
-  box-shadow:none!important;
-  border-radius:0!important;
-  width:min(125%,600px)!important;
-  aspect-ratio:4/3;
-  justify-self:end;
-  overflow:visible!important;
-}
-.netherite-armor{
-  width:125%!important;
-  height:125%!important;
-  max-width:none!important;
-  object-fit:contain!important;
-  transform:scale(1.18)!important;
-  transform-origin:center center;
-  background:transparent!important;
-  border:0!important;
-  outline:0!important;
-  box-shadow:none!important;
-}
-@media(max-width:760px){
-  .netherite-display{width:min(115%,500px)!important;justify-self:center}
-  .netherite-armor{width:115%!important;height:115%!important;transform:scale(1.12)!important}
-}
-</style>
-
-
-<style>
-/* Armor removed from About section */
-.about-layout{grid-template-columns:minmax(0,1fr)!important}
-.about-copy{width:100%;max-width:100%}
-</style>
-
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
-<style>
-/* Minecraft-inspired typography */
-body, p, nav a, .subtitle, .eyebrow, .btn, .section-label, label, input, textarea, button {
-  font-family:'Pixelify Sans', sans-serif !important;
-}
-.brand, h1, h2, h3, .section-title {
-  font-family:'Press Start 2P', 'Pixelify Sans', monospace !important;
-  letter-spacing:0 !important;
-  line-height:1.5;
-}
-h1 {font-size:clamp(28px,5.3vw,58px)!important;line-height:1.35!important}
-h2, h3 {font-size:clamp(18px,2.4vw,28px)!important}
-p, .subtitle {line-height:1.8}
-nav a, .btn {letter-spacing:1px}
-@media(max-width:600px){
-  .brand{font-size:12px}
-  nav a{font-size:11px}
-}
-</style>
-
-
-<style>
-/* Framed FALLON download callout with voxel wings */
-.download-panel{
-  border:0!important;background:transparent!important;
-  padding:22px 0 34px!important;overflow:visible!important;
-}
-.download-panel:before{display:none!important}
-.download-cta-frame{
-  position:relative;isolation:isolate;overflow:hidden;
-  max-width:900px;margin:0 auto 34px;padding:38px 170px 34px;
-  text-align:center;border:2px solid #e51b43;outline:1px solid #6e1028;
-  outline-offset:7px;background:linear-gradient(135deg,#260711ed,#0b070cf2 55%,#240610ed);
-  box-shadow:0 0 18px #e5092c44,inset 0 0 30px #e5092c16,0 18px 50px #0008;
-}
-.download-cta-frame:before,.download-cta-frame:after{
-  content:"";position:absolute;left:12px;right:12px;height:5px;
-  background:linear-gradient(90deg,transparent,#ff3158 18%,#8b102b 50%,#ff3158 82%,transparent);
-  opacity:.9;z-index:-1;
-}
-.download-cta-frame:before{top:8px}.download-cta-frame:after{bottom:8px}
-.download-cta-frame .section-label,.download-cta-frame h2,
-.download-cta-frame p,.download-cta-frame .btn{position:relative;z-index:2}
-.download-cta-frame h2{margin:12px 0 18px}
-.download-cta-frame p{max-width:620px;margin:0 auto 20px}
-.voxel-wing{
-  position:absolute;z-index:1;top:50%;width:150px;height:125px;
-  transform:translateY(-50%);opacity:.9;
-  background:linear-gradient(145deg,transparent 0 18%,#270712 18% 29%,#7d1028 29% 39%,#e51b43 39% 46%,#4b0b1b 46% 58%,#a81735 58% 68%,#210711 68% 100%);
-  clip-path:polygon(0 0,35% 8%,48% 20%,70% 25%,100% 43%,80% 48%,96% 63%,67% 60%,77% 81%,46% 70%,53% 100%,28% 78%,10% 86%,18% 58%,0 51%,19% 38%);
-  filter:drop-shadow(0 0 9px #f01845);
-}
-.wing-left{left:10px}.wing-right{right:10px;transform:translateY(-50%) scaleX(-1)}
-@media(max-width:760px){
-  .download-cta-frame{padding:34px 24px 30px}
-  .voxel-wing{width:75px;height:90px;opacity:.28}
-  .wing-left{left:-12px}.wing-right{right:-12px}
-  .download-cta-frame h2{font-size:clamp(16px,4vw,24px)!important}
-}
-</style>
-
 </head>
 <body>
 <header>
@@ -334,41 +307,46 @@ nav a, .btn {letter-spacing:1px}
       <div class="eyebrow">Minecraft visual experience</div>
       <h1>FALLON <span class="blood">VISUAL</span></h1>
       <div class="actions">
-        <a class="btn primary" href="#download">Скачать мод</a>
-        <a class="btn secondary" href="#features">Узнать больше</a>
+        <a class="btn secondary ready-btn" href="#download" aria-label="Готов к FALLON?">
+          <svg class="ready-wing ready-wing-left" viewBox="0 0 100 70" aria-hidden="true">
+            <path d="M91 62C66 58 45 45 12 8C28 15 43 23 55 31C47 20 39 11 30 3C53 17 69 31 78 43C70 30 66 20 63 12C82 29 91 44 91 62Z"/>
+            <path d="M78 53C57 48 42 37 24 21M69 43C54 37 44 29 36 21M58 34C49 29 44 24 40 19"/>
+          </svg>
+          <span class="ready-label">Готов к FALLON?</span>
+          <svg class="ready-wing ready-wing-right" viewBox="0 0 100 70" aria-hidden="true">
+            <path d="M91 62C66 58 45 45 12 8C28 15 43 23 55 31C47 20 39 11 30 3C53 17 69 31 78 43C70 30 66 20 63 12C82 29 91 44 91 62Z"/>
+            <path d="M78 53C57 48 42 37 24 21M69 43C54 37 44 29 36 21M58 34C49 29 44 24 40 19"/>
+          </svg>
+        </a>
       </div>
       <div class="scroll">SCROLL TO EXPLORE&nbsp; ↓</div>
     </div>
   </section>
-  <section id="about" class="about-section">
+  <section id="about">
     <div class="section-label">01 / About</div>
-    <div class="about-layout">
-      <div class="about-copy">
-        <h2>ТВОЙ МИР — ТВОИ ПРАВИЛА</h2>
-        <p>FALLON VISUAL — это возможность по-новому взглянуть на Minecraft и подчеркнуть свой игровой стиль. Продуманный визуал, выразительные детали и особая атмосфера помогут сделать игровой опыт ещё ярче.</p>
-      </div>
-</div>
+    <h2>Твой мир. Твой стиль.</h2>
+    <p style="max-width:680px;color:#b9a8ad;line-height:1.8">С этим визуалом каждый заход в Minecraft ощущается по-новому: больше уверенности, больше атмосферы и свой неповторимый стиль. Друзья оценят твой образ, а FALLON VISUAL поможет сделать игровой мир именно таким, каким ты хочешь его видеть.</p>
   </section>
   <section id="features">
     <div class="section-label">02 / Features</div>
-    <h2>ВОЗМОЖНОСТИ ПРОЕКТА</h2>
+    <h2>Что внутри</h2>
     <div class="cards">
-      <article class="card"><div class="number">01 — LOOK</div><h3>RED & BLACK</h3><p>Контрастное сочетание чёрного и красного создаёт узнаваемую атмосферу и подчёркивает характер проекта.</p></article>
-      <article class="card"><div class="number">02 — STYLE</div><h3>UNIQUE IDENTITY</h3><p>Единый визуальный стиль, который помогает FALLON VISUAL выделяться среди других Minecraft-проектов.</p></article>
-      <article class="card"><div class="number">03 — DISPLAY</div><h3>CLEAN DESIGN</h3><p>Удобное отображение на компьютерах, ноутбуках и мобильных устройствах — чтобы сайт выглядел аккуратно на любом экране.</p></article>
+      <article class="card"><div class="number">01 — LOOK</div><h3>RED & BLACK</h3><p>Тёмная атмосфера с насыщенными красными акцентами и выразительной подачей.</p></article>
+      <article class="card"><div class="number">02 — STYLE</div><h3>UNIQUE IDENTITY</h3><p>Фирменный стиль FALLON VISUAL для оформления проекта и сообщества.</p></article>
+      <article class="card"><div class="number">03 — DISPLAY</div><h3>CLEAN DESIGN</h3><p>Аккуратная адаптация под широкие мониторы, ноутбуки и мобильные устройства.</p></article>
     </div>
   </section>
 
   <section id="reviews">
     <div class="section-label">03 / Community</div>
     <h2>Отзывы игроков</h2>
-    <p class="reviews-intro">Уже попробовал FALLON VISUAL? Поделись своим мнением — твой отзыв появится в этом разделе.</p>
+    <p class="reviews-intro">Нажми «Оставить отзыв», чтобы поделиться впечатлением. Отзывы появятся ниже.</p>
     <div class="reviews-toolbar">
       <button class="btn secondary review-open" type="button">Оставить отзыв</button>
       <span class="reviews-count" id="reviewsCount">Пока нет отзывов</span>
     </div>
     <div class="reviews-grid" id="reviewsList" aria-live="polite">
-      <div class="empty-reviews" id="emptyReviews">Отзывов пока нет. Будь первым — расскажи о своих впечатлениях!</div>
+      <div class="empty-reviews" id="emptyReviews">Здесь пока тихо. Стань первым, кто оставит отзыв!</div>
     </div>
   </section>
 
@@ -381,51 +359,55 @@ nav a, .btn {letter-spacing:1px}
         <label for="reviewName">Имя или ник</label>
         <input id="reviewName" name="name" maxlength="32" placeholder="Например, Player123" required>
         <label for="reviewText">Текст отзыва</label>
-        <textarea id="reviewText" name="review" rows="4" maxlength="500" placeholder="Поделись впечатлениями о проекте..." required></textarea>
+        <textarea id="reviewText" name="review" rows="4" maxlength="500" placeholder="Расскажи, что тебе понравилось..." required></textarea>
         <div class="review-form-actions">
           <button class="btn primary" type="submit">Опубликовать</button>
           <button class="review-cancel" type="button">Отмена</button>
         </div>
-        <p class="review-hint">Отзыв сохранится только в этом браузере на данном устройстве.</p>
+        <p class="review-hint">Отзыв сохранится в этом браузере на этом устройстве.</p>
       </form>
     </div>
   </div>
 
   <section id="download">
     <div class="download-panel">
-      <div class="download-cta-frame">
-        <span class="voxel-wing wing-left" aria-hidden="true"></span>
-        <span class="voxel-wing wing-right" aria-hidden="true"></span>
-        <div class="section-label">04 / Download</div>
-        <h2>ПОПРОБУЙ FALLON VISUAL</h2>
-        <p>Файл проекта пока находится в разработке. Как только мод (.jar) или ресурс-пак (.zip) будет готов к скачиванию, ссылка появится здесь. Спасибо за интерес к FALLON VISUAL!</p>
-        <a class="btn primary" href="mailto:fallonvisual@example.com?subject=FALLON%20VISUAL%20download">Связаться с разработчиками</a>
-      </div>
+      <div class="section-label">04 / Download</div>
+      <h2>Готов к FALLON?</h2>
+      <p>Кнопка загрузки появится здесь, когда будет готов настоящий файл мода (.jar) или ресурс-пака (.zip).</p>
+      <a class="btn primary" href="mailto:fallonvisual@example.com?subject=FALLON%20VISUAL%20download">Скачать мод</a>
+      <p class="note">Это демо-сайт. Файл Minecraft-мода пока не приложен.</p>
+    </div>
+  </section>
 
-      <div id="privacy" aria-label="Политика конфиденциальности">
-      <h3>1. Какие данные собираются</h3>
-      <p>На текущей версии сайта нет регистрации, личного кабинета или встроенной аналитики. Если ты оставляешь отзыв, указанные имя или ник и текст отзыва сохраняются в памяти браузера на твоём устройстве.</p>
+  <section id="privacy" class="privacy-section">
+    <div class="section-label">05 / Privacy</div>
+    <div class="privacy-panel">
+      <h2>Политика конфиденциальности</h2>
+      <p class="privacy-updated">Последнее обновление: 29 ноября 2026 года</p>
 
-      <h3>2. Где сохраняются отзывы</h3>
-      <p>На данный момент отзывы хранятся только в браузере и не отправляются на сервер. Они не синхронизируются между устройствами или разными браузерами. Если очистить данные сайта в настройках браузера, отзывы могут быть удалены.</p>
+      <h3>1. Какие данные мы получаем</h3>
+      <p>На этом демо-сайте нет регистрации, личного кабинета и встроенной аналитики. Если ты оставляешь отзыв, введённые имя или ник и текст отзыва сохраняются в локальном хранилище браузера на твоём устройстве.</p>
 
-      <h3>3. Как используются данные</h3>
-      <p>Имя или ник и текст отзыва нужны только для публикации отзыва на этой странице. Не указывай пароли, адрес, номер телефона, полное имя и другие личные данные.</p>
+      <h3>2. Где хранятся отзывы</h3>
+      <p>Сейчас отзывы сохраняются только в браузере и не отправляются на сервер сайта. Поэтому они не синхронизируются между разными устройствами и браузерами. Очистка данных сайта в настройках браузера может удалить сохранённые отзывы.</p>
 
-      <h3>4. Сторонние сервисы и размещение сайта</h3>
-      <p>Если сайт размещён на сторонней платформе, её владелец может обрабатывать техническую информацию — например, IP-адрес и данные браузера. Такая обработка регулируется политикой конфиденциальности платформы. Сам сайт не использует рекламные или аналитические трекеры.</p>
+      <h3>3. Для чего используются данные</h3>
+      <p>Имя или ник и текст отзыва используются только для отображения отзыва на этой странице. Не указывай в отзыве пароль, адрес, номер телефона, настоящее полное имя или другие личные сведения.</p>
 
-      <h3>5. Обновление политики</h3>
-      <p>Если в будущем на сайте появятся регистрация, серверное хранение отзывов, аналитика или другие функции, мы обновим эту политику.</p>
+      <h3>4. Сторонние сервисы и хостинг</h3>
+      <p>Если сайт размещён на сторонней платформе, её провайдер может обрабатывать технические данные, например IP-адрес и сведения о браузере, в соответствии со своими правилами конфиденциальности. Сам сайт не подключает рекламные или аналитические трекеры.</p>
 
-      <h3>6. Обратная связь</h3>
-      <p>Если у тебя возникли вопросы о конфиденциальности, свяжись с разработчиками через контактные данные, указанные на сайте.</p>
+      <h3>5. Изменения политики</h3>
+      <p>Если на сайте появятся регистрация, серверное хранение отзывов, аналитика или другие функции, эта политика будет обновлена до их использования.</p>
 
-      <p class="privacy-note">Обрати внимание: это предварительная политика конфиденциальности для демо-версии сайта, а не юридическая консультация. Перед публикацией сайта её нужно проверить и привести в соответствие с реально используемыми сервисами.</p>
-      </div>
+      <h3>6. Контакты</h3>
+      <p>По вопросам конфиденциальности можно связаться с создателем проекта через указанные на сайте контактные каналы.</p>
+
+      <p class="privacy-note">Важно: это базовая политика для текущей демо-версии сайта, а не юридическая консультация. Перед публичным запуском проверь и адаптируй её под реальные сервисы, которые будут подключены к сайту.</p>
     </div>
   </section>
 </main>
+<div class="bottom-glows" aria-hidden="true"><i class="star"></i><i class="star"></i><i class="star"></i><i class="star"></i></div>
 <footer>FALLON VISUAL · MINECRAFT PROJECT · 2026 <span class="footer-separator">·</span> <a href="#privacy">Политика конфиденциальности</a></footer>
 
 <script>
@@ -467,7 +449,7 @@ nav a, .btn {letter-spacing:1px}
     if (!reviews.length) {
       const empty = document.createElement('div');
       empty.className = 'empty-reviews';
-      empty.textContent = 'Отзывов пока нет. Будь первым — расскажи о своих впечатлениях!';
+      empty.textContent = 'Здесь пока тихо. Стань первым, кто оставит отзыв!';
       list.appendChild(empty);
       count.textContent = 'Пока нет отзывов';
       return;
@@ -531,14 +513,14 @@ nav a, .btn {letter-spacing:1px}
   var glow={apple:"#ff2a4a",sword:"#7a5cff",totem:"#ffd23a"};
   /* type, left%, top%, size(px), tiltX, tiltZ, spin s, float s */
   var cfg=[
-    ["apple", 9, 24,  92,  14, -12, 11, 6.5],
-    ["totem", 88,22, 108,  10,  10, 14, 7.5],
-    ["sword", 20,62, 120,  12,  -8, 13, 8],
-    ["apple", 80,66,  72,  16,  14, 9,  5.5],
-    ["totem", 6, 74,  76,   8,   8, 12, 6],
-    ["sword", 92,48,  96,  10,  16, 15, 7],
-    ["apple", 26,18,  52,  12,  -6, 10, 5],
-    ["sword", 70,16,  70,  14, -14, 12, 6.8]
+    ["apple", 9, 24,  72,  14, -12, 18, 8.8],
+    ["totem", 88,22, 84,  10,  10, 23, 10.1],
+    ["sword", 20,62, 94,  12,  -8, 21, 10.8],
+    ["apple", 80,66,  56,  16,  14, 15,  7.4],
+    ["totem", 6, 74,  59,   8,   8, 20, 8.1],
+    ["sword", 92,48,  75,  10,  16, 25, 9.5],
+    ["apple", 26,18,  41,  12,  -6, 16, 6.8],
+    ["sword", 70,16,  55,  14, -14, 20, 9.2]
   ];
   var hero=document.querySelector(".hero");
   if(!hero)return;
@@ -557,7 +539,7 @@ nav a, .btn {letter-spacing:1px}
       sp.appendChild(f);
     }
     fl.appendChild(sp);mv.appendChild(fl);it.appendChild(mv);layer.appendChild(it);
-    items.push({mv:mv,x:0,y:0,tx:0,ty:0,k:.35+(k%3)*.2,el:it});
+    items.push({mv:mv,x:0,y:0,tx:0,ty:0,k:.16+(k%3)*.06,el:it});
   });
   hero.insertBefore(layer,hero.firstChild);
 
@@ -568,10 +550,10 @@ nav a, .btn {letter-spacing:1px}
     items.forEach(function(o){
       if(mx!==null){
         var r=o.el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
-        var dx=mx-cx,dy=my-cy,d=Math.sqrt(dx*dx+dy*dy)||1,pull=Math.max(0,1-d/600);
-        o.tx=dx/d*pull*60*o.k;o.ty=dy/d*pull*60*o.k;
+        var dx=mx-cx,dy=my-cy,d=Math.sqrt(dx*dx+dy*dy)||1,pull=Math.max(0,1-d/520);
+        o.tx=dx/d*pull*22*o.k;o.ty=dy/d*pull*22*o.k;
       }else{o.tx=0;o.ty=0;}
-      o.x+=(o.tx-o.x)*.06;o.y+=(o.ty-o.y)*.06;
+      o.x+=(o.tx-o.x)*.035;o.y+=(o.ty-o.y)*.035;
       if(Math.abs(o.tx-o.x)>.05||Math.abs(o.ty-o.y)>.05)moving=true;
       o.mv.style.transform="translate("+o.x.toFixed(1)+"px,"+o.y.toFixed(1)+"px)";
     });
@@ -584,8 +566,5 @@ nav a, .btn {letter-spacing:1px}
   }
 })();
 </script>
-
-
-
 </body>
 </html>
